@@ -84,7 +84,18 @@ class TruthOrDareGame {
     this.$('next-to-players')?.addEventListener('click', () => this.showScreen('players-screen'));
     this.$('back-to-difficulty')?.addEventListener('click', () => this.showScreen('difficulty-screen'));
     this.$('begin-game')?.addEventListener('click', () => this.startGame());
+    // Игровые кнопки
+this.$('truth-btn')?.addEventListener('click', () => this.selectChallenge('truth'));
+this.$('dare-btn')?.addEventListener('click', () => this.selectChallenge('dare'));
+this.$('complete-btn')?.addEventListener('click', () => this.completeChallenge());
+this.$('skip-btn')?.addEventListener('click', () => this.skipChallenge());
+this.$('next-turn')?.addEventListener('click', () => this.nextTurn());
+this.$('end-game')?.addEventListener('click', () => this.endGame());
+this.$('play-again')?.addEventListener('click', () => this.restart());
+this.$('new-game')?.addEventListener('click', () => this.restart(true));
 
+// 🔹 Новая кнопка "Not Completed" → просто следующий игрок
+this.$('not-completed-btn')?.addEventListener('click', () => this.nextTurn());
     // Выбор режима
     document.querySelectorAll('.mode-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
