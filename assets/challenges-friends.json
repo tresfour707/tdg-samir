@@ -1,0 +1,108 @@
+{
+  "friends": {
+    "extreme": {
+      "truth": [
+        "What's your biggest friendship fear that terrifies you?",
+        "What's something you're absolutely terrified to tell your friends?",
+        "What's your biggest friendship regret that haunts you?",
+        "What's something you'd change about your past with friends?",
+        "What's your biggest friendship insecurity that keeps you up at night?",
+        "What's something you're afraid your friends think about you?",
+        "What's your biggest friendship challenge that seems impossible?",
+        "What's something you're ashamed of in your friendships?",
+        "What's your biggest friendship disappointment that crushed you?",
+        "What's something you're absolutely terrified to do with friends?"
+      ],
+      "dare": [
+        "Tell your friends your biggest fear",
+        "Ask your friends for complete honesty about something",
+        "Tell your friends something you've never told anyone",
+        "Ask your friends to share their biggest secret",
+        "Tell your friends your biggest weakness",
+        "Ask your friends to help you with your biggest challenge",
+        "Tell your friends something you're struggling with",
+        "Ask your friends for their honest opinion about you",
+        "Tell your friends something you're afraid of",
+        "Ask your friends to support you through something difficult"
+      ]
+    },
+    "easy": {
+      "truth": [
+        "What's your favorite memory with friends?",
+        "What's your favorite thing about your best friend?",
+        "What's your favorite activity to do with friends?",
+        "What's your favorite place to hang out with friends?",
+        "What's your favorite food to eat with friends?",
+        "What's your favorite game to play with friends?",
+        "What's your favorite movie to watch with friends?",
+        "What's your favorite song to sing with friends?",
+        "What's your favorite joke to tell friends?",
+        "What's your favorite story to share with friends?"
+      ],
+      "dare": [
+        "Tell a funny story",
+        "Do an impression of someone",
+        "Tell a joke",
+        "Sing a song",
+        "Dance for 30 seconds",
+        "Make a funny face",
+        "Tell a secret",
+        "Do a magic trick",
+        "Tell a riddle",
+        "Do a handstand"
+      ]
+    },
+    "medium": {
+      "truth": [
+        "What's your biggest fear about friendships?",
+        "What's something you'd like to improve about yourself?",
+        "What's your friend's biggest strength?",
+        "What's something you're looking forward to with friends?",
+        "What's your friend's favorite way to show affection?",
+        "What's something you've learned from your friends?",
+        "What's your friend's biggest dream?",
+        "What's something you'd like to try with friends?",
+        "What's your friend's favorite quality about you?",
+        "What's something you're proud of in your friendships?"
+      ],
+      "dare": [
+        "Dance with a friend for 1 minute",
+        "Tell a friend a secret",
+        "Give a friend a compliment",
+        "Tell a friend something you've never told anyone",
+        "Sing a song with a friend",
+        "Tell a friend what you love most about them",
+        "Give a friend a high five",
+        "Tell a friend your biggest dream",
+        "Give a friend a hug",
+        "Tell a friend something that makes you happy"
+      ]
+    },
+    "extreme": {
+      "truth": [
+        "What's your biggest insecurity about friendships?",
+        "What's something you're afraid to tell your friends?",
+        "What's your biggest regret with friends?",
+        "What's something you'd change about your past with friends?",
+        "What's your biggest fear about the future with friends?",
+        "What's something you're not proud of with friends?",
+        "What's your biggest challenge in friendships?",
+        "What's something you're afraid your friends think?",
+        "What's your biggest disappointment with friends?",
+        "What's something you're ashamed of with friends?"
+      ],
+      "dare": [
+        "Tell a friend your biggest fear",
+        "Apologize to a friend for something",
+        "Tell a friend something you're embarrassed about",
+        "Ask a friend for forgiveness",
+        "Tell a friend your biggest weakness",
+        "Ask a friend to help you with something",
+        "Tell a friend something you're struggling with",
+        "Ask a friend for advice",
+        "Tell a friend something you're afraid of",
+        "Ask a friend to support you"
+      ]
+    }
+  }
+}

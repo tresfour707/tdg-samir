@@ -1,0 +1,108 @@
+{
+  "alco": {
+    "extreme": {
+      "truth": [
+        "What's the most dangerous thing you've ever done while drunk?",
+        "What's your biggest drinking mistake that could have killed you?",
+        "What's your biggest drinking secret that you're terrified to share?",
+        "What's your biggest drinking fear that keeps you up at night?",
+        "What's your biggest drinking regret that haunts you?",
+        "What's your biggest drinking challenge that you can't overcome?",
+        "What's your biggest drinking goal that seems impossible?",
+        "What's your biggest drinking achievement that you're ashamed of?",
+        "What's your biggest drinking story that you're afraid to tell?",
+        "What's your biggest drinking tradition that you're embarrassed about?"
+      ],
+      "dare": [
+        "Take 5 shots in a row",
+        "Drink your drink in under 3 seconds",
+        "Take a shot with everyone in the group",
+        "Drink someone else's drink without asking",
+        "Take a shot while doing a handstand",
+        "Drink your drink while doing a cartwheel",
+        "Take a shot while doing a backflip",
+        "Drink your drink while doing a somersault",
+        "Take a shot while doing a split",
+        "Drink your drink while doing a handstand"
+      ]
+    },
+    "easy": {
+      "truth": [
+        "What's your favorite drink?",
+        "What's the most you've ever drunk?",
+        "What's your favorite bar or club?",
+        "What's your favorite drinking game?",
+        "What's your favorite cocktail?",
+        "What's your favorite beer?",
+        "What's your favorite wine?",
+        "What's your favorite shot?",
+        "What's your favorite drinking memory?",
+        "What's your favorite drinking song?"
+      ],
+      "dare": [
+        "Take a sip of your drink",
+        "Toast to the group",
+        "Take a shot",
+        "Drink your drink in one go",
+        "Take a sip of someone else's drink",
+        "Make a drinking toast",
+        "Take a sip of water",
+        "Take a sip of juice",
+        "Take a sip of soda",
+        "Take a sip of coffee"
+      ]
+    },
+    "medium": {
+      "truth": [
+        "What's the most embarrassing thing you've done while drunk?",
+        "What's your biggest drinking regret?",
+        "What's your favorite drinking story?",
+        "What's your biggest drinking achievement?",
+        "What's your favorite drinking tradition?",
+        "What's your biggest drinking challenge?",
+        "What's your favorite drinking companion?",
+        "What's your biggest drinking fear?",
+        "What's your favorite drinking destination?",
+        "What's your biggest drinking goal?"
+      ],
+      "dare": [
+        "Take 2 shots",
+        "Drink your drink in under 10 seconds",
+        "Take a shot with someone else",
+        "Drink someone else's drink",
+        "Take a shot with the group",
+        "Drink your drink with your non-dominant hand",
+        "Take a shot while standing on one leg",
+        "Drink your drink while singing",
+        "Take a shot while dancing",
+        "Drink your drink while telling a joke"
+      ]
+    },
+    "extreme": {
+      "truth": [
+        "What's the most dangerous thing you've done while drunk?",
+        "What's your biggest drinking mistake?",
+        "What's your biggest drinking secret?",
+        "What's your biggest drinking fear?",
+        "What's your biggest drinking regret?",
+        "What's your biggest drinking challenge?",
+        "What's your biggest drinking goal?",
+        "What's your biggest drinking achievement?",
+        "What's your biggest drinking story?",
+        "What's your biggest drinking tradition?"
+      ],
+      "dare": [
+        "Take 3 shots in a row",
+        "Drink your drink in under 5 seconds",
+        "Take a shot with everyone in the group",
+        "Drink someone else's drink without asking",
+        "Take a shot while doing a handstand",
+        "Drink your drink while doing a cartwheel",
+        "Take a shot while doing a backflip",
+        "Drink your drink while doing a somersault",
+        "Take a shot while doing a split",
+        "Drink your drink while doing a handstand"
+      ]
+    }
+  }
+}

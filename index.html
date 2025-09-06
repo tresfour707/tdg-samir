@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Truth or Dare</title>
+	<link rel="stylesheet" href="styles.css">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+	<div class="container">
+		<!-- Welcome Screen -->
+		<div id="welcome-screen" class="screen active">
+			<div class="welcome-content">
+				<div class="logo-container">
+					<img src="assets/logo.png" alt="Truth or Dare Logo" class="clickable-logo clickable" id="logo-start" />
+				</div>
+				<button id="rules-btn" class="btn btn-secondary">
+					<i class="fas fa-info-circle"></i>
+					How to Play
+				</button>
+			</div>
+		</div>
+
+        <!-- Game Mode Selection Screen -->
+        <div id="game-mode-screen" class="screen">
+                <div class="setup-content">
+                        <h2><i class="fas fa-gamepad"></i> Select Game Mode</h2>
+                        <div class="setup-section">
+                                <label>Game Mode:</label>
+                                <div class="mode-selector">
+                                        <button class="mode-btn active" data-mode="couples">For Couples</button>
+                                        <button class="mode-btn" data-mode="alco">Alco Mode</button>
+                                        <button class="mode-btn" data-mode="friends">For Friends</button>
+                                        <button class="mode-btn" data-mode="spicy">Spicy</button>
+                                </div>
+                        </div>
+                        <div class="navigation-buttons">
+                                <button id="back-to-welcome" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i>
+                                        Back
+                                </button>
+                                <button id="next-to-difficulty" class="btn btn-primary">
+                                        Next
+                                        <i class="fas fa-arrow-right"></i>
+                                </button>
+                        </div>
+                </div>
+        </div>
+
+        <!-- Difficulty Selection Screen -->
+        <div id="difficulty-screen" class="screen">
+                <div class="setup-content">
+                        <h2><i class="fas fa-chart-line"></i> Select Difficulty</h2>
+                        <div class="setup-section">
+                                <label>Difficulty:</label>
+                                <div class="difficulty-selector">
+                                        <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                                        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                                        <button class="difficulty-btn" data-difficulty="extreme">Extreme</button>
+                                </div>
+                        </div>
+                        <div class="navigation-buttons">
+                                <button id="back-to-game-mode" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i>
+                                        Back
+                                </button>
+                                <button id="next-to-players" class="btn btn-primary">
+                                        Next
+                                        <i class="fas fa-arrow-right"></i>
+                                </button>
+                        </div>
+                </div>
+        </div>
+
+        <!-- Player Count Screen -->
+        <div id="players-screen" class="screen">
+                <div class="setup-content">
+                        <h2><i class="fas fa-users"></i> Select Players</h2>
+                        <div class="setup-section">
+                                <label for="player-count">Number of Players:</label>
+                                <div class="player-counter">
+                                        <button id="decrease-players" class="counter-btn">-</button>
+                                        <span id="player-count">2</span>
+                                        <button id="increase-players" class="counter-btn">+</button>
+                                </div>
+                        </div>
+                        <div class="navigation-buttons">
+                                <button id="back-to-difficulty" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i>
+                                        Back
+                                </button>
+                                <button id="begin-game" class="btn btn-primary">
+                                        <i class="fas fa-rocket"></i>
+                                        Begin Game
+                                </button>
+                        </div>
+                </div>
+        </div>
+
+        <!-- Game Screen -->
+		<div id="game-screen" class="screen">
+			<div class="game-header">
+				<div class="player-info">
+					<span id="current-player">Player 1</span>'s Turn
+				</div>
+				<div class="game-stats">
+					<span id="round-counter">Round 1</span>
+				</div>
+			</div>
+			
+			<div class="game-content">
+				<div class="choice-container">
+					<h3>Choose Your Challenge:</h3>
+					<div class="choice-buttons">
+						<button id="truth-btn" class="choice-btn truth-btn">
+							<i class="fas fa-comment"></i>
+							<span>TRUTH</span>
+						</button>
+						<button id="dare-btn" class="choice-btn dare-btn">
+							<i class="fas fa-fire"></i>
+							<span>DARE</span>
+						</button>
+					</div>
+				</div>
+				
+				<div id="challenge-display" class="challenge-display hidden">
+					<div class="challenge-type">
+						<span id="challenge-type-text"></span>
+					</div>
+					<div class="challenge-text">
+						<p id="challenge-text"></p>
+					</div>
+					<div class="challenge-actions">
+						<button id="complete-btn" class="btn btn-success">
+							<i class="fas fa-check"></i>
+							Complete
+						</button>
+						<button id="skip-btn" class="btn btn-warning">
+							<i class="fas fa-forward"></i>
+							Skip
+						</button>
+					</div>
+				</div>
+			</div>
+			
+			<div class="game-controls">
+				<button id="next-turn" class="btn btn-primary">
+					<i class="fas fa-arrow-right"></i>
+					Next Turn
+				</button>
+				<button id="end-game" class="btn btn-secondary">
+					<i class="fas fa-stop"></i>
+					End Game
+				</button>
+			</div>
+		</div>
+
+		<!-- Rules Modal -->
+		<div id="rules-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h3 id="rules-title"><i class="fas fa-book"></i> How to Play</h3>
+					<button id="close-rules" class="close-btn">&times;</button>
+				</div>
+				<div class="modal-body">
+					<div class="rule-section">
+						<h4><i class="fas fa-users"></i> Setup</h4>
+						<p>Choose the number of players and game mode. Each player takes turns choosing between Truth or Dare.</p>
+					</div>
+					<div class="rule-section">
+						<h4><i class="fas fa-comment"></i> Truth</h4>
+						<p>Answer a personal question honestly. Be brave and share something about yourself!</p>
+					</div>
+					<div class="rule-section">
+						<h4><i class="fas fa-fire"></i> Dare</h4>
+						<p>Complete a fun challenge or task. Push your limits and have fun!</p>
+					</div>
+					<div class="rule-section">
+						<h4><i class="fas fa-star"></i> Tips</h4>
+						<ul>
+							<li>Be respectful and considerate of others</li>
+							<li>You can skip a challenge if you're uncomfortable</li>
+							<li>Have fun and be creative!</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Game Over Modal -->
+		<div id="game-over-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h3 id="gameover-title"><i class="fas fa-trophy"></i> Game Complete!</h3>
+				</div>
+				<div class="modal-body">
+					<p>Congratulations! You've completed the game.</p>
+					<div class="final-stats">
+						<p><strong>Total Rounds:</strong> <span id="final-rounds">0</span></p>
+						<p><strong>Players:</strong> <span id="final-players">0</span></p>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button id="play-again" class="btn btn-primary">
+						<i class="fas fa-redo"></i>
+						Play Again
+					</button>
+					<button id="new-game" class="btn btn-secondary">
+						<i class="fas fa-home"></i>
+						New Game
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{
+  "spicy": {
+    "extreme": {
+      "truth": [
+        "What's your biggest taboo that you're terrified to admit?",
+        "What's something you're absolutely afraid to admit to anyone?",
+        "What's your biggest secret desire that scares you?",
+        "What's something you're absolutely ashamed of?",
+        "What's your biggest hidden fantasy that terrifies you?",
+        "What's something you're absolutely embarrassed about?",
+        "What's your biggest forbidden thought that haunts you?",
+        "What's something you're absolutely afraid to say?",
+        "What's your biggest secret wish that seems impossible?",
+        "What's something you're absolutely terrified to do?"
+      ],
+      "dare": [
+        "Do something completely out of character that terrifies you",
+        "Try something you're absolutely afraid of",
+        "Do something you've always wanted to do but are terrified of",
+        "Try something you've never considered but scares you",
+        "Do something you're absolutely embarrassed about",
+        "Try something you're absolutely ashamed of",
+        "Do something you're absolutely afraid of",
+        "Try something you're absolutely nervous about",
+        "Do something you're absolutely scared of",
+        "Try something you're absolutely terrified of"
+      ]
+    },
+    "easy": {
+      "truth": [
+        "What's your biggest secret?",
+        "What's something you've never told anyone?",
+        "What's your biggest fear?",
+        "What's something you're embarrassed about?",
+        "What's your biggest weakness?",
+        "What's something you're not proud of?",
+        "What's your biggest regret?",
+        "What's something you'd change about yourself?",
+        "What's your biggest insecurity?",
+        "What's something you're afraid of?"
+      ],
+      "dare": [
+        "Do something unexpected",
+        "Tell a secret",
+        "Do something embarrassing",
+        "Tell a joke",
+        "Do something funny",
+        "Tell a story",
+        "Do something silly",
+        "Tell a truth",
+        "Do something crazy",
+        "Tell a lie"
+      ]
+    },
+    "medium": {
+      "truth": [
+        "What's your biggest fantasy?",
+        "What's something you've always wanted to try?",
+        "What's your biggest turn-on?",
+        "What's something you're curious about?",
+        "What's your biggest desire?",
+        "What's something you've never experienced?",
+        "What's your biggest attraction?",
+        "What's something you're interested in?",
+        "What's your biggest passion?",
+        "What's something you're excited about?"
+      ],
+      "dare": [
+        "Do something you've never done before",
+        "Try something new",
+        "Do something adventurous",
+        "Try something different",
+        "Do something exciting",
+        "Try something challenging",
+        "Do something daring",
+        "Try something risky",
+        "Do something bold",
+        "Try something extreme"
+      ]
+    },
+    "extreme": {
+      "truth": [
+        "What's your biggest taboo?",
+        "What's something you're afraid to admit?",
+        "What's your biggest secret desire?",
+        "What's something you're ashamed of?",
+        "What's your biggest hidden fantasy?",
+        "What's something you're embarrassed about?",
+        "What's your biggest forbidden thought?",
+        "What's something you're afraid to say?",
+        "What's your biggest secret wish?",
+        "What's something you're afraid to do?"
+      ],
+      "dare": [
+        "Do something completely out of character",
+        "Try something you're afraid of",
+        "Do something you've always wanted to do",
+        "Try something you've never considered",
+        "Do something you're embarrassed about",
+        "Try something you're ashamed of",
+        "Do something you're afraid of",
+        "Try something you're nervous about",
+        "Do something you're scared of",
+        "Try something you're terrified of"
+      ]
+    }
+  }
+}

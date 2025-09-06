@@ -1,0 +1,108 @@
+{
+  "couples": {
+    "extreme": {
+      "truth": [
+        "What's your biggest relationship fear?",
+        "What's something you're terrified to tell your partner?",
+        "What's your biggest relationship regret?",
+        "What's something you'd change about your past together?",
+        "What's your biggest relationship insecurity?",
+        "What's something you're afraid your partner thinks?",
+        "What's your biggest relationship challenge?",
+        "What's something you're ashamed of in your relationship?",
+        "What's your biggest relationship disappointment?",
+        "What's something you're afraid to admit to your partner?"
+      ],
+      "dare": [
+        "Tell your partner your biggest fear",
+        "Ask your partner for complete honesty about something",
+        "Tell your partner something you've never told anyone",
+        "Ask your partner to share their biggest secret",
+        "Tell your partner your biggest weakness",
+        "Ask your partner to help you with your biggest challenge",
+        "Tell your partner something you're struggling with",
+        "Ask your partner for their honest opinion about you",
+        "Tell your partner something you're afraid of",
+        "Ask your partner to support you through something difficult"
+      ]
+    },
+    "easy": {
+      "truth": [
+        "What's your favorite thing about your partner?",
+        "What's the sweetest thing your partner has ever done for you?",
+        "What's your favorite memory together?",
+        "What's your partner's best quality?",
+        "What's your favorite way to spend time together?",
+        "What's something your partner does that makes you smile?",
+        "What's your favorite thing about your relationship?",
+        "What's your partner's most attractive feature?",
+        "What's something you love about your partner's personality?",
+        "What's your favorite date you've been on together?"
+      ],
+      "dare": [
+        "Give your partner a compliment",
+        "Hold hands for 30 seconds",
+        "Tell your partner something you appreciate about them",
+        "Give your partner a hug",
+        "Look into your partner's eyes for 10 seconds",
+        "Tell your partner a joke",
+        "Give your partner a high five",
+        "Tell your partner something you're grateful for",
+        "Give your partner a fist bump",
+        "Tell your partner they're doing great"
+      ]
+    },
+    "medium": {
+      "truth": [
+        "What's your biggest fear about relationships?",
+        "What's something you'd like to improve about yourself?",
+        "What's your partner's biggest strength?",
+        "What's something you're looking forward to together?",
+        "What's your partner's favorite way to show affection?",
+        "What's something you've learned from your partner?",
+        "What's your partner's biggest dream?",
+        "What's something you'd like to try together?",
+        "What's your partner's favorite quality about you?",
+        "What's something you're proud of in your relationship?"
+      ],
+      "dare": [
+        "Dance with your partner for 1 minute",
+        "Tell your partner a secret",
+        "Give your partner a massage for 2 minutes",
+        "Tell your partner something you've never told anyone",
+        "Sing a love song to your partner",
+        "Tell your partner what you love most about them",
+        "Give your partner a kiss on the cheek",
+        "Tell your partner your biggest dream",
+        "Give your partner a shoulder rub",
+        "Tell your partner something that makes you happy"
+      ]
+    },
+    "extreme": {
+      "truth": [
+        "What's your biggest insecurity in relationships?",
+        "What's something you're afraid to tell your partner?",
+        "What's your biggest regret in your relationship?",
+        "What's something you'd change about your past together?",
+        "What's your biggest fear about the future?",
+        "What's something you're not proud of?",
+        "What's your biggest challenge in the relationship?",
+        "What's something you're afraid your partner thinks?",
+        "What's your biggest disappointment?",
+        "What's something you're ashamed of?"
+      ],
+      "dare": [
+        "Tell your partner your biggest fear",
+        "Apologize for something you've done wrong",
+        "Tell your partner something you're embarrassed about",
+        "Ask your partner for forgiveness",
+        "Tell your partner your biggest weakness",
+        "Ask your partner to help you with something",
+        "Tell your partner something you're struggling with",
+        "Ask your partner for advice",
+        "Tell your partner something you're afraid of",
+        "Ask your partner to support you"
+      ]
+    }
+  }
+}
