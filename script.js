@@ -28,6 +28,7 @@ class TruthOrDareGame {
       currentPlayer: 1,
       round: 1,
       lastType: null, // 'truth' | 'dare'
+      perPlayer: { completed: [], notCompleted: [] }, // ← счётчики
     };
 
     // Данные
@@ -42,7 +43,6 @@ class TruthOrDareGame {
     // Инициализация
     this.setupEventListeners();
     this.loadChallenges().then(() => {
-      // Восстановим состояние из localStorage (если есть), затем отрисуем UI
       this.loadState();
       this.applyStateToUI();
       this.showScreen('welcome-screen');
@@ -61,12 +61,10 @@ class TruthOrDareGame {
       currentPlayer: this.state.currentPlayer,
       round: this.state.round,
       lastType: this.state.lastType,
+      perPlayer: this.state.perPlayer,
     };
-    try {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(snapshot));
-    } catch (e) {
-      console.warn('Failed to save state', e);
-    }
+    try { localStorage.setItem(this.STORAGE_KEY, JSON.stringify(snapshot)); }
+    catch (e) { console.warn('Failed to save state', e); }
   }
 
   loadState() {
@@ -74,7 +72,6 @@ class TruthOrDareGame {
       const raw = localStorage.getItem(this.STORAGE_KEY);
       if (!raw) return;
       const s = JSON.parse(raw);
-      // простая валидация
       if (s && typeof s === 'object') {
         this.state.gameMode = s.gameMode ?? this.state.gameMode;
         this.state.difficulty = s.difficulty ?? this.state.difficulty;
@@ -83,14 +80,30 @@ class TruthOrDareGame {
         this.state.currentPlayer = Number.isInteger(s.currentPlayer) ? s.currentPlayer : this.state.currentPlayer;
         this.state.round = Number.isInteger(s.round) ? s.round : this.state.round;
         this.state.lastType = s.lastType ?? this.state.lastType;
+        if (s.perPlayer && s.perPlayer.completed && s.perPlayer.notCompleted) {
+          this.state.perPlayer = s.perPlayer;
+        }
       }
-    } catch (e) {
-      console.warn('Failed to load state', e);
-    }
+      this.ensureCountersSized();
+    } catch (e) { console.warn('Failed to load state', e); }
   }
 
-  clearState() {
-    try { localStorage.removeItem(this.STORAGE_KEY); } catch {}
+  clearState() { try { localStorage.removeItem(this.STORAGE_KEY); } catch {} }
+
+  resetAll() {
+    this.clearState();
+    this.state.gameMode = 'couples';
+    this.state.difficulty = 'easy';
+    this.state.playerCount = 2;
+    this.state.playerNames = [];
+    this.state.currentPlayer = 1;
+    this.state.round = 1;
+    this.state.lastType = null;
+    this.state.perPlayer = { completed: [], notCompleted: [] };
+    this.applyStateToUI();
+    this.hideChallenge();
+    this.closeModal('gameOver');
+    this.showScreen('welcome-screen');
   }
 
   /* =========================
@@ -100,7 +113,6 @@ class TruthOrDareGame {
     Object.values(this.screens).forEach((el) => el.classList.remove('active'));
     document.getElementById(id).classList.add('active');
   }
-
   showModal(key) { this.modals[key].style.display = 'block'; }
   closeModal(key) { this.modals[key].style.display = 'none'; }
 
@@ -119,9 +131,7 @@ class TruthOrDareGame {
         const res = await fetch(path);
         const json = await res.json();
         this.challenges[mode] = json[mode];
-      } catch (e) {
-        console.warn('Failed to load', path, e);
-      }
+      } catch (e) { console.warn('Failed to load', path, e); }
     }
   }
 
@@ -129,10 +139,7 @@ class TruthOrDareGame {
      Навешивание обработчиков
   ========================== */
   setupEventListeners() {
-    // Логотип → экран выбора режима
-    this.$('logo-start')?.addEventListener('click', () => {
-      this.showScreen('game-mode-screen');
-    });
+    this.$('logo-start')?.addEventListener('click', () => this.showScreen('game-mode-screen'));
 
     // Rules
     this.$('rules-btn')?.addEventListener('click', () => this.showModal('rules'));
@@ -144,65 +151,55 @@ class TruthOrDareGame {
     this.$('back-to-game-mode')?.addEventListener('click', () => this.showScreen('game-mode-screen'));
     this.$('next-to-players')?.addEventListener('click', () => this.showScreen('players-screen'));
     this.$('back-to-difficulty')?.addEventListener('click', () => this.showScreen('difficulty-screen'));
-    this.$('reset-settings')?.addEventListener('click', () => this.resetAll());
 
-    // Переход с экрана количества игроков → экран имён
+    // Кол-во игроков → экран имён
     this.$('to-names')?.addEventListener('click', () => {
       this.renderNameInputs();
       this.showScreen('names-screen');
     });
 
-    // Кнопки на экране имён
+    // Экран имён
     this.$('back-to-players')?.addEventListener('click', () => this.showScreen('players-screen'));
     this.$('begin-game')?.addEventListener('click', () => {
-      if (this.collectNames()) {
-        this.startGame();
-      }
+      if (this.collectNames()) this.startGame();
     });
 
-    // Выбор режима
+    // Режим/сложность/игроки
     document.querySelectorAll('.mode-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        this.state.gameMode = btn.dataset.mode;
-        this.saveState();
+        this.state.gameMode = btn.dataset.mode; this.saveState();
       });
     });
-
-    // Выбор сложности
     document.querySelectorAll('.difficulty-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.difficulty-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        this.state.difficulty = btn.dataset.difficulty;
-        this.saveState();
+        this.state.difficulty = btn.dataset.difficulty; this.saveState();
       });
     });
-
-    // Кол-во игроков
     const countEl = this.$('player-count');
     this.$('decrease-players')?.addEventListener('click', () => {
       this.state.playerCount = Math.max(1, this.state.playerCount - 1);
-      countEl.textContent = this.state.playerCount;
-      this.saveState();
+      countEl.textContent = this.state.playerCount; this.saveState();
     });
     this.$('increase-players')?.addEventListener('click', () => {
       this.state.playerCount = Math.min(12, this.state.playerCount + 1);
-      countEl.textContent = this.state.playerCount;
-      this.saveState();
+      countEl.textContent = this.state.playerCount; this.saveState();
     });
 
     // Игровые кнопки
     this.$('truth-btn')?.addEventListener('click', () => this.selectChallenge('truth'));
     this.$('dare-btn')?.addEventListener('click', () => this.selectChallenge('dare'));
-    this.$('complete-btn')?.addEventListener('click', () => this.completeChallenge());
+    this.$('complete-btn')?.addEventListener('click', () => this.markCompleted());
     this.$('skip-btn')?.addEventListener('click', () => this.skipChallenge());
-    this.$('not-completed-btn')?.addEventListener('click', () => this.nextTurn());
+    this.$('not-completed-btn')?.addEventListener('click', () => this.markNotCompleted());
     this.$('next-turn')?.addEventListener('click', () => this.nextTurn());
     this.$('end-game')?.addEventListener('click', () => this.endGame());
     this.$('play-again')?.addEventListener('click', () => this.restart());
     this.$('new-game')?.addEventListener('click', () => this.restart(true));
+    this.$('reset-settings')?.addEventListener('click', () => this.resetAll());
   }
 
   /* =========================
@@ -216,6 +213,7 @@ class TruthOrDareGame {
     if (!this.state.playerNames || this.state.playerNames.length !== n) {
       this.state.playerNames = Array.from({ length: n }, (_, i) => `Player ${i + 1}`);
     }
+    this.ensureCountersSized();
 
     for (let i = 0; i < n; i++) {
       const wrap = document.createElement('div');
@@ -235,25 +233,32 @@ class TruthOrDareGame {
     for (let i = 0; i < n; i++) {
       const input = this.$(`player-name-${i}`);
       const raw = (input?.value ?? '').trim();
-      const name = raw || `Player ${i + 1}`;
-      names.push(name);
+      names.push(raw || `Player ${i + 1}`);
     }
     this.state.playerNames = names;
+    this.ensureCountersSized();
     this.saveState();
     return true;
+  }
+
+  ensureCountersSized() {
+    const n = this.state.playerCount;
+    const c = this.state.perPlayer.completed ?? [];
+    const nc = this.state.perPlayer.notCompleted ?? [];
+    while (c.length < n) c.push(0);
+    while (nc.length < n) nc.push(0);
+    if (c.length > n) c.length = n;
+    if (nc.length > n) nc.length = n;
+    this.state.perPlayer.completed = c;
+    this.state.perPlayer.notCompleted = nc;
   }
 
   /* =========================
      Игра
   ========================== */
   startGame() {
-    // если currentPlayer/round были в сохранении — оставляем, иначе сбрасываем
-    if (!Number.isInteger(this.state.currentPlayer) || this.state.currentPlayer < 1) {
-      this.state.currentPlayer = 1;
-    }
-    if (!Number.isInteger(this.state.round) || this.state.round < 1) {
-      this.state.round = 1;
-    }
+    if (!Number.isInteger(this.state.currentPlayer) || this.state.currentPlayer < 1) this.state.currentPlayer = 1;
+    if (!Number.isInteger(this.state.round) || this.state.round < 1) this.state.round = 1;
     this.updateHeader();
     this.hideChallenge();
     this.saveState();
@@ -270,44 +275,18 @@ class TruthOrDareGame {
   hideChallenge() {
     this.challengeDisplay?.classList.add('hidden');
     this.challengeTextEl.textContent = '';
-    if (this.challengeTypeEl) {
-      this.challengeTypeEl.textContent = '';
-      this.challengeTypeEl.className = '';
-    }
+    if (this.challengeTypeEl) { this.challengeTypeEl.textContent = ''; this.challengeTypeEl.className = ''; }
     this.state.lastType = null;
     this.saveState();
   }
-  clearState() {
-  try { localStorage.removeItem(this.STORAGE_KEY); } catch {}
-}
-resetAll() {
-  // очистить хранилище
-  this.clearState();
 
-  // мягко сбросить текущее состояние (не меняем ссылки на объекты)
-  this.state.gameMode = 'couples';
-  this.state.difficulty = 'easy';
-  this.state.playerCount = 2;
-  this.state.playerNames = [];
-  this.state.currentPlayer = 1;
-  this.state.round = 1;
-  this.state.lastType = null;
-
-  // обновить UI и закрыть модалку
-  this.applyStateToUI();
-  this.hideChallenge();
-  this.closeModal('gameOver');
-  this.showScreen('welcome-screen');
-}
   selectChallenge(type) {
     this.state.lastType = type;
     const mode = this.state.gameMode;
     const diff = this.state.difficulty;
     const pool = this.challenges?.[mode]?.[diff]?.[type] || [];
-    let text;
-    if (!pool || pool.length === 0) {
-      text = 'No challenges found for this mode/difficulty.';
-    } else {
+    let text = 'No challenges found for this mode/difficulty.';
+    if (pool.length > 0) {
       const idx = Math.floor(Math.random() * pool.length);
       text = pool[idx];
     }
@@ -321,14 +300,28 @@ resetAll() {
     this.saveState();
   }
 
-  completeChallenge() {
+  markCompleted() {
+    const i = this.state.currentPlayer - 1;
+    if (i >= 0) {
+      this.ensureCountersSized();
+      this.state.perPlayer.completed[i] = (this.state.perPlayer.completed[i] || 0) + 1;
+    }
+    this.saveState();
+    this.nextTurn();
+  }
+
+  markNotCompleted() {
+    const i = this.state.currentPlayer - 1;
+    if (i >= 0) {
+      this.ensureCountersSized();
+      this.state.perPlayer.notCompleted[i] = (this.state.perPlayer.notCompleted[i] || 0) + 1;
+    }
+    this.saveState();
     this.nextTurn();
   }
 
   skipChallenge() {
-    if (this.state.lastType) {
-      this.selectChallenge(this.state.lastType);
-    }
+    if (this.state.lastType) this.selectChallenge(this.state.lastType);
   }
 
   nextTurn() {
@@ -343,55 +336,94 @@ resetAll() {
   }
 
   endGame() {
-    this.showModal('gameOver');
+    // заполним суммарные поля
     this.$('final-rounds').textContent = this.state.round;
     this.$('final-players').textContent = this.state.playerCount;
+
+    // отрисуем таблицу по игрокам и лидеров
+    this.renderEndStats();
+
+    // показать модалку
+    this.showModal('gameOver');
     this.saveState();
+  }
+
+  renderEndStats() {
+    const list = this.$('players-stats-list');
+    if (!list) return;
+
+    // заголовки
+    let html = `
+      <div class="cell-head">Player</div>
+      <div class="cell-head">Completed</div>
+      <div class="cell-head">Not completed</div>
+    `;
+
+    const n = this.state.playerCount;
+    let topC = { name: '—', value: -1 }, topNC = { name: '—', value: -1 };
+
+    for (let i = 0; i < n; i++) {
+      const name = this.state.playerNames[i] || `Player ${i + 1}`;
+      const c = this.state.perPlayer.completed[i] || 0;
+      const nc = this.state.perPlayer.notCompleted[i] || 0;
+
+      html += `
+        <div class="cell">${i + 1}. ${this.escapeHtml(name)}</div>
+        <div class="cell">${c}</div>
+        <div class="cell">${nc}</div>
+      `;
+
+      if (c > topC.value) topC = { name, value: c };
+      if (nc > topNC.value) topNC = { name, value: nc };
+    }
+
+    list.innerHTML = html;
+
+    const topCEl = this.$('top-completed-name');
+    const topNCEl = this.$('top-not-completed-name');
+    if (topCEl) topCEl.textContent = `${topC.name} (${topC.value})`;
+    if (topNCEl) topNCEl.textContent = `${topNC.name} (${topNC.value})`;
   }
 
   restart(full = false) {
     this.closeModal('gameOver');
-    if (full) {
-      // Полный рестарт: оставим настройки, но сбросим прогресс хода
-      this.state.currentPlayer = 1;
-      this.state.round = 1;
-      this.state.lastType = null;
-      this.saveState();
-      this.showScreen('welcome-screen');
-    } else {
-      // С теми же настройками
-      this.state.currentPlayer = 1;
-      this.state.round = 1;
-      this.state.lastType = null;
-      this.saveState();
-      this.startGame();
-    }
+    // сбрасываем прогресс хода и счётчики, но оставляем настройки
+    this.state.currentPlayer = 1;
+    this.state.round = 1;
+    this.state.lastType = null;
+    // заново обнулим счётчики для новой игры
+    this.state.perPlayer.completed = Array.from({ length: this.state.playerCount }, () => 0);
+    this.state.perPlayer.notCompleted = Array.from({ length: this.state.playerCount }, () => 0);
+    this.saveState();
+
+    if (full) this.showScreen('welcome-screen');
+    else this.startGame();
   }
 
   /* =========================
      UI из сохранения
   ========================== */
   applyStateToUI() {
-    // режим
     document.querySelectorAll('.mode-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.mode === this.state.gameMode);
     });
-    // сложность
     document.querySelectorAll('.difficulty-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.difficulty === this.state.difficulty);
     });
-    // кол-во игроков
     const countEl = this.$('player-count');
     if (countEl) countEl.textContent = this.state.playerCount;
-
-    // имена — ничего не рисуем здесь; они подхватятся при открытии names-screen
+    this.ensureCountersSized();
   }
 
   /* =========================
      Утилиты
   ========================== */
-  escapeAttr(str) {
-    return String(str).replace(/"/g, '&quot;');
+  escapeAttr(str) { return String(str).replace(/"/g, '&quot;'); }
+  escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 }
 

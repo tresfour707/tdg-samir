@@ -413,3 +413,34 @@ button:focus, .choice-btn:focus, .mode-btn:focus, .difficulty-btn:focus { outlin
   border-color: rgba(76,201,255,.6);
   box-shadow: 0 0 0 3px rgba(76,201,255,.2);
 }
+/* ===== Players stats in Game Over modal ===== */
+.players-stats { margin-top: 16px; }
+.players-stats h4 {
+  color: #d5c9ff;
+  margin: 0 0 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.players-stats-list {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px 12px;
+  align-items: center;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--glass-2);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.players-stats-list .cell-head {
+  font-weight: 700; color: #cfd2ff; opacity: .9;
+}
+.players-stats-list .cell {
+  color: #e6e6f0;
+}
+.players-stats-summary {
+  margin-top: 14px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--glass-2);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.players-stats-summary p { margin: 4px 0; color: #cfd2ff; }
