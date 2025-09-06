@@ -406,30 +406,30 @@ class TruthOrDareGame {
     else this.startGame();
   }
   newGame() {
-  // закрыть модалку "Game Over"
+  // закрыть модалку
   this.closeModal('gameOver');
 
-  // полностью сбросить состояние к дефолтам
+  // полный сброс состояния к дефолтам
   this.state = {
     gameMode: 'couples',
     difficulty: 'easy',
     playerCount: 2,
-    playerNames: [],              // имена снова пустые (placeholder'ы появятся на экране имён)
+    playerNames: [],
     currentPlayer: 1,
     round: 1,
     lastType: null,
-    perPlayer: { completed: [], notCompleted: [] }, // обнуляем счётчики
+    perPlayer: { completed: [], notCompleted: [] },
   };
 
-  // очистить сохранённое состояние, чтобы “старые” выборы не подтянулись
+  // очистить сохранённое состояние
   this.clearState();
 
-  // привести UI к дефолтам
+  // привести UI к дефолтам и очистить активное задание
   this.applyStateToUI();
   this.hideChallenge();
 
-  // вернуть на стартовый экран (можно на welcome или сразу на выбор режима)
-  this.showScreen('welcome-screen');
+  // ⬅️ теперь сразу на выбор режима, а не на welcome
+  this.showScreen('game-mode-screen');
 }
 
   /* =========================
