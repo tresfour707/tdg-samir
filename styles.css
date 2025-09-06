@@ -444,3 +444,7 @@ button:focus, .choice-btn:focus, .mode-btn:focus, .difficulty-btn:focus { outlin
   padding: 12px 14px;
 }
 .players-stats-summary p { margin: 4px 0; color: #cfd2ff; }
+.name-input::placeholder {
+  color: #cfd2ff;
+  opacity: 0.5; /* полупрозрачная подсказка */
+}

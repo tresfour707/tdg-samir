@@ -206,26 +206,32 @@ class TruthOrDareGame {
      Имена игроков
   ========================== */
   renderNameInputs() {
-    const list = this.$('names-list');
-    list.innerHTML = '';
-    const n = this.state.playerCount;
+  const list = this.$('names-list');
+  list.innerHTML = '';
+  const n = this.state.playerCount;
 
-    if (!this.state.playerNames || this.state.playerNames.length !== n) {
-      this.state.playerNames = Array.from({ length: n }, (_, i) => `Player ${i + 1}`);
-    }
-    this.ensureCountersSized();
+  // подгоняем длину массивов имён/счётчиков под n
+  this.ensureCountersSized();
+  if (!Array.isArray(this.state.playerNames)) this.state.playerNames = [];
+  if (this.state.playerNames.length > n) this.state.playerNames.length = n;
+  while (this.state.playerNames.length < n) this.state.playerNames.push('');
 
-    for (let i = 0; i < n; i++) {
-      const wrap = document.createElement('div');
-      wrap.className = 'name-item';
-      wrap.innerHTML = `
-        <label for="player-name-${i}">Player ${i + 1}:</label>
-        <input id="player-name-${i}" type="text" class="name-input" maxlength="24"
-               placeholder="Enter name" value="${this.escapeAttr(this.state.playerNames[i])}">
-      `;
-      list.appendChild(wrap);
-    }
+  for (let i = 0; i < n; i++) {
+    const existing = this.state.playerNames[i] || '';
+    // если сохранённое имя похоже на "Player N", не префилим — пусть будет пусто с placeholder
+    const isDefaultLike = /^player\s+\d+$/i.test(existing);
+    const valueForInput = (!isDefaultLike && existing.trim().length > 0) ? existing : '';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'name-item';
+    wrap.innerHTML = `
+      <label for="player-name-${i}">Player ${i + 1}:</label>
+      <input id="player-name-${i}" type="text" class="name-input" maxlength="24"
+             placeholder="Player ${i + 1}" value="${this.escapeAttr(valueForInput)}">
+    `;
+    list.appendChild(wrap);
   }
+}
 
   collectNames() {
     const n = this.state.playerCount;
