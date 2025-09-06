@@ -284,27 +284,54 @@ class TruthOrDareGame {
     if (this.challengeTypeEl) { this.challengeTypeEl.textContent = ''; this.challengeTypeEl.className = ''; }
     this.state.lastType = null;
     this.saveState();
+    document.querySelectorAll('.choice-btn').forEach(btn =>
+  btn.classList.remove('active-glow')
+);
   }
 
   selectChallenge(type) {
-    this.state.lastType = type;
-    const mode = this.state.gameMode;
-    const diff = this.state.difficulty;
-    const pool = this.challenges?.[mode]?.[diff]?.[type] || [];
-    let text = 'No challenges found for this mode/difficulty.';
-    if (pool.length > 0) {
-      const idx = Math.floor(Math.random() * pool.length);
-      text = pool[idx];
-    }
-    if (this.challengeTypeEl) {
-      this.challengeTypeEl.textContent = type.toUpperCase();
-      this.challengeTypeEl.className = '';
-      this.challengeTypeEl.classList.add(type === 'truth' ? 'truth' : 'dare');
-    }
-    this.challengeTextEl.textContent = text;
-    this.challengeDisplay?.classList.remove('hidden');
-    this.saveState();
+  // запомнить последний тип
+  this.state.lastType = type;
+
+  // выбрать текст задания из пула по режиму/сложности
+  const mode = this.state.gameMode;
+  const diff = this.state.difficulty;
+  const pool = this.challenges?.[mode]?.[diff]?.[type] || [];
+
+  let text = 'No challenges found for this mode/difficulty.';
+  if (Array.isArray(pool) && pool.length > 0) {
+    const idx = Math.floor(Math.random() * pool.length);
+    text = pool[idx];
   }
+
+  // отрисовать тип (TRUTH/DARE) и сам текст
+  if (this.challengeTypeEl) {
+    this.challengeTypeEl.textContent = type.toUpperCase();
+    this.challengeTypeEl.className = ''; // сброс старых классов оформления
+    this.challengeTypeEl.classList.add(type === 'truth' ? 'truth' : 'dare');
+  }
+  this.challengeTextEl.textContent = text;
+  this.challengeDisplay?.classList.remove('hidden');
+
+  // 🔹 фон: включить мягкую подсветку через body-класс (overlay в index.html)
+  document.body.classList.remove('truth-active', 'dare-active');
+  if (type === 'truth') {
+    document.body.classList.add('truth-active');
+  } else if (type === 'dare') {
+    document.body.classList.add('dare-active');
+  }
+
+  // 🔹 подсветка выбранной кнопки (синяя для Truth, красная для Dare)
+  document.querySelectorAll('.choice-btn').forEach(btn => btn.classList.remove('active-glow'));
+  if (type === 'truth') {
+    this.$('truth-btn')?.classList.add('active-glow');
+  } else {
+    this.$('dare-btn')?.classList.add('active-glow');
+  }
+
+  // сохранить состояние
+  this.saveState?.();
+}
 
   markCompleted() {
     const i = this.state.currentPlayer - 1;
@@ -339,6 +366,9 @@ class TruthOrDareGame {
     this.updateHeader();
     this.hideChallenge();
     this.saveState();
+    document.querySelectorAll('.choice-btn').forEach(btn =>
+  btn.classList.remove('active-glow')
+);
   }
 
   endGame() {

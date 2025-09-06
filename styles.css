@@ -448,3 +448,19 @@ button:focus, .choice-btn:focus, .mode-btn:focus, .difficulty-btn:focus { outlin
   color: #cfd2ff;
   opacity: 0.5; /* полупрозрачная подсказка */
 }
+/* === Active highlight for Truth/Dare buttons === */
+.choice-btn.active-glow {
+  box-shadow: 0 0 25px 8px rgba(255,255,255,0.25),
+              0 0 50px rgba(255,255,255,0.15);
+  transform: scale(1.05);
+}
+
+.truth-btn.active-glow {
+  box-shadow: 0 0 25px 8px rgba(76, 201, 255, 0.6),
+              0 0 50px rgba(76, 201, 255, 0.4);
+}
+
+.dare-btn.active-glow {
+  box-shadow: 0 0 25px 8px rgba(255, 55, 95, 0.6),
+              0 0 50px rgba(255, 55, 95, 0.4);
+}
