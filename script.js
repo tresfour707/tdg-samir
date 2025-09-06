@@ -6,6 +6,7 @@ class TruthOrDareGame {
       gameMode: document.getElementById('game-mode-screen'),
       difficulty: document.getElementById('difficulty-screen'),
       players: document.getElementById('players-screen'),
+      names: document.getElementById('names-screen'),
       game: document.getElementById('game-screen'),
     };
 
@@ -20,6 +21,7 @@ class TruthOrDareGame {
       gameMode: 'couples',
       difficulty: 'easy',
       playerCount: 2,
+      playerNames: [], // ← массив имён
       currentPlayer: 1,
       round: 1,
       lastType: null, // 'truth' | 'dare'
@@ -31,7 +33,7 @@ class TruthOrDareGame {
     // Кэш UI
     this.$ = (id) => document.getElementById(id);
     this.challengeTextEl = this.$('challenge-text');
-    this.challengeTypeEl = this.$('challenge-type-text'); // исправлено
+    this.challengeTypeEl = this.$('challenge-type-text');
     this.challengeDisplay = this.$('challenge-display');
 
     // Инициализация
@@ -54,7 +56,7 @@ class TruthOrDareGame {
       ['couples', 'assets/challenges-couples.json'],
       ['friends', 'assets/challenges-friends.json'],
       ['alco', 'assets/challenges-alco.json'],
-      // spicy файла может не быть → пропускаем
+      // spicy файла может не быть
     ];
     for (const [mode, path] of files) {
       try {
@@ -68,7 +70,7 @@ class TruthOrDareGame {
   }
 
   setupEventListeners() {
-    // 👇 Новый обработчик: логотип → следующий экран
+    // Логотип → экран выбора режима
     this.$('logo-start')?.addEventListener('click', () => {
       this.showScreen('game-mode-screen');
     });
@@ -77,25 +79,27 @@ class TruthOrDareGame {
     this.$('rules-btn')?.addEventListener('click', () => this.showModal('rules'));
     this.$('close-rules')?.addEventListener('click', () => this.closeModal('rules'));
 
-    // Навигация
+    // Навигация между экранами
     this.$('back-to-welcome')?.addEventListener('click', () => this.showScreen('welcome-screen'));
     this.$('next-to-difficulty')?.addEventListener('click', () => this.showScreen('difficulty-screen'));
     this.$('back-to-game-mode')?.addEventListener('click', () => this.showScreen('game-mode-screen'));
     this.$('next-to-players')?.addEventListener('click', () => this.showScreen('players-screen'));
     this.$('back-to-difficulty')?.addEventListener('click', () => this.showScreen('difficulty-screen'));
-    this.$('begin-game')?.addEventListener('click', () => this.startGame());
-    // Игровые кнопки
-this.$('truth-btn')?.addEventListener('click', () => this.selectChallenge('truth'));
-this.$('dare-btn')?.addEventListener('click', () => this.selectChallenge('dare'));
-this.$('complete-btn')?.addEventListener('click', () => this.completeChallenge());
-this.$('skip-btn')?.addEventListener('click', () => this.skipChallenge());
-this.$('next-turn')?.addEventListener('click', () => this.nextTurn());
-this.$('end-game')?.addEventListener('click', () => this.endGame());
-this.$('play-again')?.addEventListener('click', () => this.restart());
-this.$('new-game')?.addEventListener('click', () => this.restart(true));
 
-// 🔹 Новая кнопка "Not Completed" → просто следующий игрок
-this.$('not-completed-btn')?.addEventListener('click', () => this.nextTurn());
+    // Переход с экрана количества игроков → экран имён
+    this.$('to-names')?.addEventListener('click', () => {
+      this.renderNameInputs();
+      this.showScreen('names-screen');
+    });
+
+    // Кнопки на экране имён
+    this.$('back-to-players')?.addEventListener('click', () => this.showScreen('players-screen'));
+    this.$('begin-game')?.addEventListener('click', () => {
+      if (this.collectNames()) {
+        this.startGame();
+      }
+    });
+
     // Выбор режима
     document.querySelectorAll('.mode-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -130,10 +134,46 @@ this.$('not-completed-btn')?.addEventListener('click', () => this.nextTurn());
     this.$('dare-btn')?.addEventListener('click', () => this.selectChallenge('dare'));
     this.$('complete-btn')?.addEventListener('click', () => this.completeChallenge());
     this.$('skip-btn')?.addEventListener('click', () => this.skipChallenge());
+    this.$('not-completed-btn')?.addEventListener('click', () => this.nextTurn());
     this.$('next-turn')?.addEventListener('click', () => this.nextTurn());
     this.$('end-game')?.addEventListener('click', () => this.endGame());
     this.$('play-again')?.addEventListener('click', () => this.restart());
     this.$('new-game')?.addEventListener('click', () => this.restart(true));
+  }
+
+  // Создать поля для имён по количеству игроков
+  renderNameInputs() {
+    const list = this.$('names-list');
+    list.innerHTML = '';
+    const n = this.state.playerCount;
+    // Если уже были имена — префилл
+    if (!this.state.playerNames || this.state.playerNames.length !== n) {
+      this.state.playerNames = Array.from({ length: n }, (_, i) => `Player ${i + 1}`);
+    }
+    for (let i = 0; i < n; i++) {
+      const wrap = document.createElement('div');
+      wrap.className = 'name-item';
+      wrap.innerHTML = `
+        <label for="player-name-${i}">Player ${i + 1}:</label>
+        <input id="player-name-${i}" type="text" class="name-input" maxlength="24"
+               placeholder="Enter name" value="${this.escapeAttr(this.state.playerNames[i])}">
+      `;
+      list.appendChild(wrap);
+    }
+  }
+
+  // Считать имена из полей, провалидировать и сохранить
+  collectNames() {
+    const n = this.state.playerCount;
+    const names = [];
+    for (let i = 0; i < n; i++) {
+      const input = this.$(`player-name-${i}`);
+      const raw = (input?.value ?? '').trim();
+      const name = raw || `Player ${i + 1}`;
+      names.push(name);
+    }
+    this.state.playerNames = names;
+    return true;
   }
 
   startGame() {
@@ -145,7 +185,9 @@ this.$('not-completed-btn')?.addEventListener('click', () => this.nextTurn());
   }
 
   updateHeader() {
-    this.$('current-player').textContent = `Player ${this.state.currentPlayer}`;
+    const idx = Math.max(0, Math.min(this.state.currentPlayer - 1, this.state.playerNames.length - 1));
+    const name = this.state.playerNames[idx] || `Player ${this.state.currentPlayer}`;
+    this.$('current-player').textContent = name;
     this.$('round-counter').textContent = `Round ${this.state.round}`;
   }
 
@@ -168,7 +210,11 @@ this.$('not-completed-btn')?.addEventListener('click', () => this.nextTurn());
       const idx = Math.floor(Math.random() * pool.length);
       text = pool[idx];
     }
-    if (this.challengeTypeEl) this.challengeTypeEl.textContent = type.toUpperCase();
+    if (this.challengeTypeEl) {
+      this.challengeTypeEl.textContent = type.toUpperCase();
+      this.challengeTypeEl.className = ''; // сброс
+      this.challengeTypeEl.classList.add(type === 'truth' ? 'truth' : 'dare');
+    }
     this.challengeTextEl.textContent = text;
     this.challengeDisplay?.classList.remove('hidden');
   }
@@ -202,10 +248,15 @@ this.$('not-completed-btn')?.addEventListener('click', () => this.nextTurn());
   restart(full = false) {
     this.closeModal('gameOver');
     if (full) {
-      this.showScreen('welcome-screen');
+      this.showScreen('welcome-screen'); // заново
     } else {
       this.startGame();
     }
+  }
+
+  // утилита для безопасной подстановки в value
+  escapeAttr(str) {
+    return String(str).replace(/"/g, '&quot;');
   }
 }
 

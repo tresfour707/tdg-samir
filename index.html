@@ -91,12 +91,38 @@
                                         <i class="fas fa-arrow-left"></i>
                                         Back
                                 </button>
-                                <button id="begin-game" class="btn btn-primary">
-                                        <i class="fas fa-rocket"></i>
-                                        Begin Game
+                                <!-- Раньше была Begin Game, теперь Next на экран имён -->
+                                <button id="to-names" class="btn btn-primary">
+                                        Next
+                                        <i class="fas fa-arrow-right"></i>
                                 </button>
                         </div>
                 </div>
+        </div>
+
+        <!-- NEW: Players Names Screen -->
+        <div id="names-screen" class="screen">
+            <div class="setup-content">
+                <h2><i class="fas fa-id-card"></i> Players' Names</h2>
+                <div class="setup-section">
+                    <label>Enter names for all players:</label>
+                    <form id="names-form">
+                        <div id="names-list" class="names-list">
+                            <!-- inputs will be injected here -->
+                        </div>
+                    </form>
+                </div>
+                <div class="navigation-buttons">
+                    <button id="back-to-players" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                    <button id="begin-game" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Begin Game
+                    </button>
+                </div>
+            </div>
         </div>
 
         <!-- Game Screen -->
@@ -133,19 +159,19 @@
 						<p id="challenge-text"></p>
 					</div>
 					<div class="challenge-actions">
-  <button id="complete-btn" class="btn btn-success">
-    <i class="fas fa-check"></i>
-    Complete
-  </button>
-  <button id="skip-btn" class="btn btn-warning">
-    <i class="fas fa-forward"></i>
-    Skip
-  </button>
-  <button id="not-completed-btn" class="btn btn-secondary">
-    <i class="fas fa-times-circle"></i>
-    Not Completed
-  </button>
-</div>
+						<button id="complete-btn" class="btn btn-success">
+							<i class="fas fa-check"></i>
+							Complete
+						</button>
+						<button id="skip-btn" class="btn btn-warning">
+							<i class="fas fa-forward"></i>
+							Skip
+						</button>
+						<button id="not-completed-btn" class="btn btn-secondary">
+							<i class="fas fa-times-circle"></i>
+							Not Completed
+						</button>
+					</div>
 				</div>
 			</div>
 			

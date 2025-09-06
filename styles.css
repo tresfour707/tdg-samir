@@ -384,4 +384,32 @@ button:focus, .choice-btn:focus, .mode-btn:focus, .difficulty-btn:focus { outlin
 .btn:active { transform: scale(.97); }
 
 /* Ripple effect host */
-.btn, .choice-btn, .mode-btn, .difficulty-btn { position: relative; overflow: hidden; } 
+.btn, .choice-btn, .mode-btn, .difficulty-btn { position: relative; overflow: hidden; }
+
+/* ===== Added for names screen ===== */
+.names-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.name-item {
+  display: grid;
+  gap: 8px;
+}
+.name-item label {
+  color: #cfd2ff;
+  font-weight: 600;
+}
+.name-input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-2);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+.name-input:focus {
+  border-color: rgba(76,201,255,.6);
+  box-shadow: 0 0 0 3px rgba(76,201,255,.2);
+}
