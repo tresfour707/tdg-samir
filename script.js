@@ -198,7 +198,7 @@ class TruthOrDareGame {
     this.$('next-turn')?.addEventListener('click', () => this.nextTurn());
     this.$('end-game')?.addEventListener('click', () => this.endGame());
     this.$('play-again')?.addEventListener('click', () => this.restart());
-    this.$('new-game')?.addEventListener('click', () => this.restart(true));
+    this.$('new-game')?.addEventListener('click', () => this.newGame());
     this.$('reset-settings')?.addEventListener('click', () => this.resetAll());
   }
 
@@ -405,6 +405,32 @@ class TruthOrDareGame {
     if (full) this.showScreen('welcome-screen');
     else this.startGame();
   }
+  newGame() {
+  // закрыть модалку "Game Over"
+  this.closeModal('gameOver');
+
+  // полностью сбросить состояние к дефолтам
+  this.state = {
+    gameMode: 'couples',
+    difficulty: 'easy',
+    playerCount: 2,
+    playerNames: [],              // имена снова пустые (placeholder'ы появятся на экране имён)
+    currentPlayer: 1,
+    round: 1,
+    lastType: null,
+    perPlayer: { completed: [], notCompleted: [] }, // обнуляем счётчики
+  };
+
+  // очистить сохранённое состояние, чтобы “старые” выборы не подтянулись
+  this.clearState();
+
+  // привести UI к дефолтам
+  this.applyStateToUI();
+  this.hideChallenge();
+
+  // вернуть на стартовый экран (можно на welcome или сразу на выбор режима)
+  this.showScreen('welcome-screen');
+}
 
   /* =========================
      UI из сохранения
